@@ -1,0 +1,36 @@
+/* One compact row of numbers under the map, on the stage black in both colour schemes. */
+.hud { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)) auto; align-items: stretch; color: #fff; animation: rise .4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.stat, .conf { min-width: 0; padding: 11px 16px; border-left: 1px solid #ffffff14; }
+.stat:first-child { border-left: 0; }
+.k, .sub { overflow: hidden; text-overflow: ellipsis; }
+.k { display: block; color: #9aa0aa; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+.stat b { display: block; font-size: clamp(22px, 2.1vw, 28px); line-height: 1.1; font-weight: 500; letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stat b i { margin-left: 2px; font-style: normal; font-size: .5em; color: #9aa0aa; }
+.stat[data-hot="true"] b { color: var(--c); text-shadow: 0 0 18px var(--c); }
+.stat b.word { font-size: clamp(15px, 1.3vw, 18px); line-height: 1.55; white-space: normal; }
+.sub { display: block; color: #7d828c; font-size: 11.5px; white-space: nowrap; }
+.conf { display: grid; align-content: start; text-decoration: none; transition: background .15s; }
+.conf:hover { background: #ffffff0a; }
+.conf b { display: flex; align-items: center; gap: 7px; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.25; font-weight: 500; letter-spacing: -.02em; }
+.conf .sub { color: #c9ccd2; font-family: var(--code); }
+.meter { display: inline-flex; gap: 2px; align-items: flex-end; }
+.meter i { display: block; width: 4px; border-radius: 1px; background: #ffffff33; }
+.meter i:nth-child(1) { height: 7px; } .meter i:nth-child(2) { height: 10px; } .meter i:nth-child(3) { height: 13px; }
+.conf[data-level="High"] .meter i { background: #3ddc84; }
+.conf[data-level="Medium"] .meter i:nth-child(-n + 2) { background: #ffc24a; }
+.conf[data-level="Low"] .meter i:nth-child(1) { background: #ff6b6b; }
+
+@media (max-width: 700px) {
+  .hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat, .conf { padding: 9px 12px; }
+  .stat:nth-child(odd) { border-left: 0; }
+  /* An odd number of steps: the jump time gets the whole first row. */
+  .hud[data-n="5"] .stat:first-child { grid-column: 1 / -1; }
+  .hud[data-n="5"] .stat:nth-child(odd) { border-left: 1px solid #ffffff14; }
+  .hud[data-n="5"] .stat:nth-child(even) { border-left: 0; }
+  .hud[data-n="5"] .stat:nth-child(2) { border-top: 1px solid #ffffff14; }
+  .stat:nth-child(n + 3), .conf { border-top: 1px solid #ffffff14; }
+  .conf { grid-column: 1 / -1; border-left: 0; grid-template-columns: auto auto 1fr; align-items: center; gap: 12px; }
+  .conf .sub { justify-self: end; }
+}

@@ -1,0 +1,75 @@
+/*
+ * Quiet interface, loud footage. Colour comes from video and the map, plus two neons with set jobs:
+ * pink marks your flight, blue marks the bus (the game draws the bus route in cyan), and pink into blue is the brand.
+ * --bus is for lines and fills on dark ground; --bus-ink is the readable version for text on the page.
+ */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f3f4f6;
+  --surface-2: #e8eaee;
+  --text: #0b0c0e;
+  --muted: #666b74;
+  --line: #e2e4e9;
+  --btn: #111214;
+  --btn-text: #ffffff;
+  --stage: #0b0c0e;
+  --flight: #ff2e93;
+  --bus: #22d8ff;
+  --bus-ink: #0790cf;
+  --neon: linear-gradient(100deg, var(--flight), #a35bff 55%, var(--bus));
+  --neon-ink: linear-gradient(100deg, var(--flight), #8b5cf6 55%, var(--bus-ink));
+  --glow: 0 10px 28px -12px var(--flight), 0 10px 32px -14px var(--bus);
+  --warn-bg: #fff1cf;
+  --warn-text: #5a4200;
+  --ok-bg: #d8f3e5;
+  --ok-text: #0d4a2d;
+  --p1: #ff2e93;
+  --p2: #3f6bff;
+  --p3: #f29300;
+  --p4: #12a150;
+  --gutter: 20px;
+  --nav: 64px;
+  --tabbar: 0px; /* the phone tab bar's height, under 600 px */
+  --radius: 12px;
+  --radius-s: 8px;
+  --sans: var(--font-sans), "Helvetica Neue", Arial, sans-serif;
+  --code: var(--font-mono), ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0b0c0e;
+    --surface: #17191d;
+    --surface-2: #22252b;
+    --text: #f3f4f6;
+    --muted: #9aa0aa;
+    --line: #26292f;
+    --btn: #f3f4f6;
+    --btn-text: #0b0c0e;
+    --warn-bg: #3a2e0c;
+    --warn-text: #f6dc97;
+    --ok-bg: #123524;
+    --ok-text: #a5e7c4;
+    --bus-ink: #22d8ff;
+    --neon-ink: var(--neon);
+  }
+}
+@media (max-width: 600px) { :root { --tabbar: calc(66px + env(safe-area-inset-bottom)); } }
+* { box-sizing: border-box; }
+html { background: var(--bg); -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { overflow-x: clip; margin: 0; padding-bottom: var(--tabbar); background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--sans); letter-spacing: -.011em; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, select, input { font: inherit; color: inherit; letter-spacing: inherit; }
+img, video, svg { max-width: 100%; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+[hidden] { display: none !important; }
+/* A word set in the brand gradient. */
+.neon { background: var(--neon-ink); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
+.neonDark { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; font-style: normal; }
+option { background: var(--bg); color: var(--text); }
+@media (prefers-reduced-motion: reduce) { *, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; } }
+/* Pages swap instantly behind the map, so only one small element animates between routes. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-group(map-fortnite-infinite) { animation-duration: .55s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }

@@ -1,0 +1,49 @@
+{
+ "physics": {
+  "busAltitude": 796.3,
+  "autoDeploy": 100.0305,
+  "gravity": 27.9974,
+  "diveVh": 18.0003,
+  "diveVv": 43.7848,
+  "steepVv": 60,
+  "shape": 0.0414,
+  "glideVh": 17.9991,
+  "glideVv": 5,
+  "glideSteer": 18.5415,
+  "brakeBase": 7.2,
+  "brakeDrag": 2.39,
+  "minGlide": 2.0056,
+  "fallVh": 17.9998,
+  "fallVv": 40,
+  "reopen": 13.4254
+ },
+ "uncertainty": {
+  "busAltitude": 1,
+  "autoDeploy": 1.037,
+  "gravity": 0.05,
+  "diveVh": 0.02,
+  "diveVv": 0.1,
+  "steepVv": 0.05,
+  "shape": 0.01,
+  "glideVh": 0.02,
+  "glideVv": 0.02,
+  "glideSteer": 1,
+  "brakeBase": 0.5,
+  "brakeDrag": 0.03,
+  "minGlide": 0.05,
+  "fallVh": 0.02,
+  "fallVv": 0.05,
+  "reopen": 0.7
+ },
+ "busPxPerSec": 51.10833193,
+ "glidePxPerSec": 12.262606839,
+ "divePxPerSec": 12.263424387,
+ "referenceHeight": 34.9,
+ "checked": {
+  "drops": 381,
+  "faster": 0,
+  "minPx": 80.3,
+  "maxPx": 1010.5,
+  "proMedianGap": 0.51
+ }
+}

@@ -1,0 +1,5 @@
+/* Only opacity and transform animate. Without scripting, or with reduced motion, content simply shows. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms), transform .9s cubic-bezier(.2, .7, .2, 1) var(--d, 0ms); }
+  .reveal[data-in] { opacity: 1; transform: none; }
+}
